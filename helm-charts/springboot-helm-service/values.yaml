@@ -1,0 +1,21 @@
+replicaCount: 3
+
+image:
+  repository: priyodas13/springboot-helm-service # Replace with your Spring Boot Docker image
+  pullPolicy: Always
+  tag: "latest"
+
+service:
+  type: NodePort
+  port: 80
+  targetPort: 8080
+  nodePort: 8080
+
+# Database connection details (using the PostgreSQL service name)
+database:
+  host: postgres-db # This is the service name of your Postgres deployment (release_name-chart_name)
+  port: 5432
+  name: POSTGRES_DB
+  userSecret: postgres-secret # Name of the Kubernetes secret for DB credentials
+  userSecretKey: POSTGRES_USER
+  passwordSecretKey: POSTGRES_PASSWORD

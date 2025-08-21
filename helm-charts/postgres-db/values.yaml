@@ -1,0 +1,18 @@
+replicaCount: 1
+
+image:
+  repository: postgres
+  pullPolicy: Always
+  tag: latest
+
+service:
+  type: ClusterIP
+  port: 5432
+
+# Reference existing secret
+existingSecret: postgres-secret
+
+persistence:
+  enabled: true
+  size: 1Gi
+  storageClassName: standard # Use a storage class available in your local Kubernetes (e.g., 'standard' for Minikube)
